@@ -1,7 +1,7 @@
 // Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
 package dev.blachut.svelte.lang.service
 
-import com.intellij.lang.javascript.JSNavigationTest
+import com.intellij.lang.javascript.JSGotoDeclarationOrUsageTestUtil
 import com.intellij.lang.javascript.psi.JSReferenceExpression
 import com.intellij.mock.MockDocument
 import com.intellij.openapi.application.readActionBlocking
@@ -399,7 +399,7 @@ class SvelteServiceTest {
     svelte.fixture.checkHighlighting()
     svelte.assertCorrectService()
 
-    JSNavigationTest.doTestGTDU(svelte.fixture, true)
+    JSGotoDeclarationOrUsageTestUtil.doTestGTDU(svelte.fixture, true)
   }
 
   @Test
@@ -419,7 +419,7 @@ class SvelteServiceTest {
     svelte.fixture.checkHighlighting()
     svelte.assertCorrectService()
 
-    JSNavigationTest.doTestGTDU(svelte.fixture, false)
+    JSGotoDeclarationOrUsageTestUtil.doTestGTDU(svelte.fixture, false)
   }
 
   @Test
@@ -436,7 +436,7 @@ class SvelteServiceTest {
     svelte.fixture.checkHighlighting()
     svelte.assertCorrectService()
 
-    JSNavigationTest.doTestGTDU(svelte.fixture, false)
+    JSGotoDeclarationOrUsageTestUtil.doTestGTDU(svelte.fixture, false)
   }
 
   @Test
@@ -586,7 +586,7 @@ class SvelteServiceTest {
     svelte.fixture.checkHighlighting()
     svelte.assertCorrectService()
 
-    JSNavigationTest.doTestGTDU(svelte.fixture, false)
+    JSGotoDeclarationOrUsageTestUtil.doTestGTDU(svelte.fixture, false)
   }
 
   @Test
@@ -603,7 +603,7 @@ class SvelteServiceTest {
     svelte.fixture.doHighlighting()
     svelte.assertCorrectService()
 
-    JSNavigationTest.doTestGTDU(svelte.fixture, true)
+    JSGotoDeclarationOrUsageTestUtil.doTestGTDU(svelte.fixture, true)
   }
 
   @Test

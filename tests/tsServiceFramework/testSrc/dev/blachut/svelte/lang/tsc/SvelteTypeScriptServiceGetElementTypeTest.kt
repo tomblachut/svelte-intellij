@@ -6,7 +6,7 @@ import com.intellij.lang.javascript.psi.JSType
 import com.intellij.lang.javascript.psi.JSVariable
 import com.intellij.lang.typescript.compiler.TypeScriptServiceHolder
 import com.intellij.lang.typescript.compiler.languageService.protocol.commands.TypeScriptTypeRequestKind
-import com.intellij.lang.typescript.tsc.TypeScriptServiceGetElementTypeTest
+import com.intellij.lang.typescript.tsc.TypeScriptServiceGetElementTypeTestCase
 import com.intellij.lang.typescript.tsc.TypeScriptServiceTestMixin
 import com.intellij.openapi.util.Disposer
 import com.intellij.openapi.util.registry.RegistryManager
@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Assertions.assertNotNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-class SvelteTypeScriptServiceGetElementTypeTest : TypeScriptServiceGetElementTypeTest() {
+class SvelteTypeScriptServiceGetElementTypeTest : TypeScriptServiceGetElementTypeTestCase() {
 
   override fun setUpTypeScriptService() {
     // Enable bundled typescript-svelte-plugin (required for SveltePluginTypeScriptService to start)
