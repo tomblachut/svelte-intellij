@@ -47,7 +47,6 @@ jvm_library(
         "//plugins/css/codeinsight/analysis",
         "@community//platform/core-ui",
         "@community//platform/code-style-impl:codeStyle-impl",
-        "//plugins/JavaScriptLanguage/js-analysis-impl:javascript-analysis-impl",
         "@community//platform/usageView",
         "@community//platform/testFramework",
         "//plugins/JavaScriptLanguage/testFramework",

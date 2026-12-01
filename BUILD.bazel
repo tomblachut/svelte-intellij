@@ -100,7 +100,6 @@ ij_plugin_module(
         "@community//xml/emmet",
         "//plugins/JavaScriptLanguage/javascript-codeinsight",
         "//plugins/JavaScriptLanguage/javascript-ultimate",
-        "//plugins/JavaScriptLanguage/js-analysis-impl:javascript-analysis-impl",
     ],
 )
 ### auto-generated section `build intellij.svelte` end
@@ -183,7 +182,6 @@ jvm_library(
         "//plugins/css/codeinsight/analysis",
         "@community//platform/core-ui",
         "@community//platform/code-style-impl:codeStyle-impl",
-        "//plugins/JavaScriptLanguage/js-analysis-impl:javascript-analysis-impl",
         "@community//platform/usageView",
         "@community//platform/testFramework",
         "//plugins/JavaScriptLanguage/testFramework",
