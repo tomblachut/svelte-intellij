@@ -5,6 +5,7 @@ import com.intellij.lang.ecmascript6.index.ES6FileIncludeProvider
 import com.intellij.lang.ecmascript6.index.JSFrameworkFileIncludeProvider
 import com.intellij.lang.ecmascript6.psi.ES6ImportDeclaration
 import com.intellij.lang.ecmascript6.psi.impl.ES6ImportPsiUtil
+import com.intellij.psi.PsiFile
 import com.intellij.psi.impl.include.FileIncludeInfo
 import com.intellij.psi.xml.XmlTag
 import com.intellij.util.indexing.FileContent
@@ -17,11 +18,13 @@ class SvelteFileIncludeProvider : JSFrameworkFileIncludeProvider(SvelteHtmlFileT
   override fun getIncludeInfos(content: FileContent): Array<FileIncludeInfo> {
     if (!ES6FileIncludeProvider.checkTextHasImportKeyword(content)) return emptyArray()
 
-    val psiFile = content.psiFile as SvelteHtmlFile
-    val importDeclarations = processScriptTag(psiFile.moduleScript) +
-                             processScriptTag(psiFile.instanceScript)
+    return createFileIncludeInfos(content.psiFile)
+  }
 
-    return createFileIncludeInfos(importDeclarations)
+  override fun getImportDeclarations(file: PsiFile): List<ES6ImportDeclaration> {
+    val svelteFile = file as? SvelteHtmlFile ?: return emptyList()
+    return processScriptTag(svelteFile.moduleScript) +
+           processScriptTag(svelteFile.instanceScript)
   }
 
   private fun processScriptTag(tag: XmlTag?): List<ES6ImportDeclaration> {
