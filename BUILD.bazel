@@ -146,6 +146,8 @@ jvm_library(
     visibility = ["//visibility:public"],
     runtime_deps = [
         # do not sort,
+        "@community//idea/customization/plugin",
+        "//contrib/vuejs/vuejs-plugin:plugin",
         "//plugins/ultimate-plugin",
         "@community//platform/main/intellij.platform.monolith.main:monolith-main",
     ],
@@ -196,7 +198,6 @@ jvm_library(
         "@community//platform/polySymbols/shared:polySymbols",
         "@community//platform/polySymbols/backend",
         "@community//platform/polySymbols/testFramework",
-        "//plugins/JavaScriptLanguage/web-platform:javascript-web-tests_test_lib",
         "@community//xml/testFramework",
         "//plugins/css/common/psi",
         "//plugins/sass/backend",
