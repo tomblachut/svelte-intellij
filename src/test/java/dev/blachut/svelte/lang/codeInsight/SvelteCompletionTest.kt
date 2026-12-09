@@ -1,8 +1,10 @@
 package dev.blachut.svelte.lang.codeInsight
 
+import com.intellij.codeInsight.editorActions.XmlTagNameSynchronizer
 import com.intellij.codeInsight.lookup.LookupElement
 import com.intellij.idea.IJIgnore
 import com.intellij.testFramework.junit5.TestApplication
+import com.intellij.testFramework.runInEdtAndWait
 import dev.blachut.svelte.lang.SvelteTestScenario
 import dev.blachut.svelte.lang.SvelteTestScriptLang
 import dev.blachut.svelte.lang.configureBundledSvelte
@@ -153,6 +155,7 @@ class SvelteCompletionTest {
     myFixture.configureByText("Usage.svelte", """
       <h1><Hel<caret>></Hel></h1>
     """.trimIndent())
+    runInEdtAndWait { XmlTagNameSynchronizer.getInstance(myFixture.project).waitForSynchronizersCreation() }
     myFixture.completeBasic()
     myFixture.checkResult("""
       <script>
