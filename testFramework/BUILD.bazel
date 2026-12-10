@@ -29,6 +29,7 @@ jvm_library(
         "@community//platform/projectModel-api:projectModel",
         "@community//xml/xml-parser:parser",
         "@community//plugins/htmltools:html-tools",
+        "@community//plugins/htmltools/backend",
         "@community//platform/indexing-impl",
         "//plugins/JavaScriptLanguage/javascript-parser",
         "@community//xml/xml-psi-api:psi",
