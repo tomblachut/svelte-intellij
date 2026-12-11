@@ -68,9 +68,7 @@ fun configureDefaultLocalInspectionTools(): List<InspectionProfileEntry> {
   l.add(SillyAssignmentJSInspection())
   l.add(UnnecessaryLabelJSInspection())
   l.add(CommaExpressionJSInspection())
-  val functionSignaturesInspection = JSCheckFunctionSignaturesInspection()
-  functionSignaturesInspection.myCheckGuessedTypes = true
-  l.add(functionSignaturesInspection)
+  l.add(JSCheckFunctionSignaturesInspection())
   l.add(JSValidateJSDocInspection())
   l.add(JSUndeclaredVariableInspection())
   l.add(XmlDuplicatedIdInspection())
