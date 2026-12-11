@@ -84,6 +84,7 @@ ij_plugin_module(
         "@community//platform/core-api:core",
         "@community//platform/analysis-impl",
         "//plugins/JavaScriptLanguage/javascript-psi-impl",
+        "//plugins/JavaScriptLanguage/javascript-common",
         "//plugins/JavaScriptLanguage/javascript-backend",
         "@community//xml/impl",
         "@community//spellchecker",

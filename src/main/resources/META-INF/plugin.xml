@@ -37,6 +37,7 @@
     <!-- region Generated dependencies - run `Generate Product Layouts` to regenerate -->
     <module name="intellij.javascript.backend"/>
     <module name="intellij.javascript.codeinsight"/>
+    <module name="intellij.javascript.common"/>
     <module name="intellij.javascript.parser"/>
     <module name="intellij.javascript.psi.impl"/>
     <module name="intellij.javascript.ultimate"/>
@@ -69,8 +70,8 @@
     <module name="intellij.platform.lang"/>
     <module name="intellij.platform.lang.impl"/>
     <module name="intellij.platform.lsp.impl"/>
-    <module name="intellij.platform.polySymbols.backend"/>
     <module name="intellij.platform.polySymbols"/>
+    <module name="intellij.platform.polySymbols.backend"/>
     <module name="intellij.platform.polySymbols.web"/>
     <module name="intellij.platform.projectModel"/>
     <module name="intellij.platform.util.ui"/>
