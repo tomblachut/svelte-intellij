@@ -13,21 +13,26 @@ import icons.SvelteIcons
 const val highPriority = 100.0
 private const val mediumPriority = 50.0
 
-// TODO Merge with svelteBareTagLookupElements
+// TODO Merge with createSvelteBareTagLookupElements
 // TODO Use XmlTagInsertHandler
-private val svelteNamespaceTagLookupElements = svelteTagNames.map {
-  LookupElementBuilder.create(sveltePrefix + it).withIcon(SvelteIcons.Gray)
+private fun createSvelteNamespaceTagLookupElements(): List<LookupElement> {
+  return svelteTagNames.map {
+    LookupElementBuilder.create(sveltePrefix + it).withIcon(SvelteIcons.Gray)
+  }
 }
 
-val slotLookupElement: LookupElementBuilder = LookupElementBuilder.create("slot").withIcon(SvelteIcons.Gray)
-  .withInsertHandler(XmlTagInsertHandler.INSTANCE)
+private fun createSlotLookupElement(): LookupElement {
+  return LookupElementBuilder.create("slot").withIcon(SvelteIcons.Gray).withInsertHandler(XmlTagInsertHandler.INSTANCE)
+}
 
 /**
  * When user auto completes after writing colon in "svelte", editor will produce i.e. "svelte:svelte:self".
  */
-private val svelteBareTagLookupElements = svelteTagNames.map {
-  val lookupElement = LookupElementBuilder.create(it).withIcon(SvelteIcons.Gray)
-  PrioritizedLookupElement.withPriority(lookupElement, mediumPriority)
+private fun createSvelteBareTagLookupElements(): List<LookupElement> {
+  return svelteTagNames.map {
+    val lookupElement = LookupElementBuilder.create(it).withIcon(SvelteIcons.Gray)
+    PrioritizedLookupElement.withPriority(lookupElement, mediumPriority)
+  }
 }
 
 /**
@@ -40,11 +45,11 @@ internal class SvelteTagNameProvider : XmlTagNameProvider {
     if (tag !is SvelteHtmlTag) return
 
     if (svelteNamespace == namespacePrefix) {
-      resultElements.addAll(svelteBareTagLookupElements)
+      resultElements.addAll(createSvelteBareTagLookupElements())
     }
     else if (namespacePrefix.isEmpty()) {
-      resultElements.addAll(svelteNamespaceTagLookupElements)
-      resultElements.add(slotLookupElement)
+      resultElements.addAll(createSvelteNamespaceTagLookupElements())
+      resultElements.add(createSlotLookupElement())
     }
   }
 }
