@@ -22,12 +22,15 @@ fun isSvelteContext(file: VirtualFile): Boolean {
   return file.fileType == SvelteHtmlFileType
 }
 
+/** The name of the Svelte framework in the [KIND_FRAMEWORK] context. */
+const val SVELTE_FRAMEWORK_ID: String = "svelte"
+
 fun isSvelteProjectContext(context: PsiElement): Boolean {
-  return PolyContext.get(KIND_FRAMEWORK, context) == "svelte"
+  return PolyContext.get(KIND_FRAMEWORK, context) == SVELTE_FRAMEWORK_ID
 }
 
 fun isSvelteProjectContext(project: Project, context: VirtualFile): Boolean {
-  return PolyContext.get(KIND_FRAMEWORK, context, project) == "svelte"
+  return PolyContext.get(KIND_FRAMEWORK, context, project) == SVELTE_FRAMEWORK_ID
 }
 
 fun isSvelteComponentTag(tagName: CharSequence): Boolean {

@@ -226,7 +226,8 @@
 
     <editorFactoryDocumentListener implementation="dev.blachut.svelte.lang.service.SvelteLspCustomDocumentListener"/>
 
-    <polySymbols.webTypes source="web-types/svelte@3.0.0.web-types.json" enableByDefault="true"/>
+    <polySymbols.queryConfigurator implementation="dev.blachut.svelte.lang.SvelteContextRulesConfigurator"/>
+    <polySymbols.queryScopeContributor implementation="dev.blachut.svelte.lang.SvelteKitRoutesScopeContributor"/>
     <codeInsight.codeVisionSettingsPreviewLanguage language="SvelteHTML" modelId="component.usage"/>
     <projectSettings service="dev.blachut.svelte.lang.service.settings.SvelteServiceSettings"/>
   </extensions>
