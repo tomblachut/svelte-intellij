@@ -101,6 +101,7 @@ ij_plugin_module(
         "@community//xml/emmet",
         "//plugins/JavaScriptLanguage/javascript-codeinsight",
         "//plugins/JavaScriptLanguage/javascript-ultimate",
+        "@community//platform/eel",
     ],
 )
 ### auto-generated section `build intellij.svelte` end

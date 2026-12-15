@@ -1,7 +1,7 @@
 // Copyright 2000-2023 JetBrains s.r.o. and contributors. Use of this source code is governed by the Apache 2.0 license.
 package dev.blachut.svelte.lang.service
 
-import com.intellij.javascript.nodejs.execution.NodeTargetRun
+import com.intellij.javascript.nodejs.execution.eel.NodeEelRun
 import com.intellij.lang.typescript.lsp.JSFrameworkLsp4jServer
 import com.intellij.lang.typescript.lsp.JSFrameworkLspClientDescriptor
 import com.intellij.lang.typescript.lsp.JSFrameworkLspIntegrationProvider
@@ -9,7 +9,9 @@ import com.intellij.lang.typescript.lsp.JSLspClientWidgetItem
 import com.intellij.lang.typescript.lsp.getTypeScriptServiceDirectory
 import com.intellij.openapi.application.runReadActionBlocking
 import com.intellij.openapi.project.Project
+import com.intellij.openapi.util.io.NioFiles
 import com.intellij.openapi.vfs.VirtualFile
+import com.intellij.platform.eel.path.EelPath
 import com.intellij.platform.lsp.api.LspClient
 import com.intellij.platform.lsp.api.lsWidget.LspClientWidgetItem
 import dev.blachut.svelte.lang.service.settings.SvelteServiceConfigurable
@@ -41,10 +43,13 @@ internal class SvelteLspClientDescriptor(project: Project) :
     return if (serverSupportsPullDiagnostics && clientRequestedPullDiagnostics) PullDiagnostics else PublishDiagnostics(1)
   }
 
-  override fun getNodePathsForLspServer(target: NodeTargetRun): List<String> {
+  override fun getNodePathsForLspServer(eelRun: NodeEelRun): List<EelPath> {
     if (!isBundledSvelteLspServerSelected(project)) return emptyList()
 
-    return listOf(runReadActionBlocking { getTypeScriptServiceDirectory(project) })
+    // A Yarn Plug'n'Play reference, such as `yarn:package.json:typescript`, is no directory.
+    val tsPath = NioFiles.toPath(runReadActionBlocking { getTypeScriptServiceDirectory(project) })
+    if (tsPath == null || !tsPath.isAbsolute) return emptyList()
+    return listOf(eelRun.toTargetPathOrUpload(tsPath))
   }
 }
 
