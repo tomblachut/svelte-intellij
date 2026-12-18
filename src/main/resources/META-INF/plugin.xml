@@ -68,6 +68,7 @@
     <module name="intellij.platform.indexing"/>
     <module name="intellij.platform.indexing.impl"/>
     <module name="intellij.platform.lang"/>
+    <module name="intellij.platform.lang.core"/>
     <module name="intellij.platform.lang.impl"/>
     <module name="intellij.platform.lsp.impl"/>
     <module name="intellij.platform.polySymbols"/>

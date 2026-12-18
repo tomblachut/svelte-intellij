@@ -78,6 +78,7 @@ ij_plugin_module(
         "//plugins/JavaScriptLanguage/javascript-parser",
         "@community//xml/xml-psi-api:psi",
         "@community//platform/lang-api:lang",
+        "@community//platform/lang-core",
         "@community//platform/lang-impl",
         "@community//xml/xml-psi-impl:psi-impl",
         "@community//platform/core-impl",
